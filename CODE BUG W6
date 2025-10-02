@@ -1,0 +1,20 @@
+class Vehicle:
+    def __init__(self, make, model, year):
+        self.make = make
+        self.model = model
+        self.year = year
+        self._miles = 0
+    def get_info(self):
+        return f"{self.year} {self.make} {self.model}"
+    def drive(self, miles):
+        self._miles += miles
+
+def calc_efficiency(kwh_used, km):
+    return kwh_used / km
+
+class ElectricCar(Vehicle):
+    def __init__(self, make, model, year, battery):
+        super().__init__(make, model, year)
+        self.battery = battery
+    def refuel(self):
+        print("Charged the battery.")
